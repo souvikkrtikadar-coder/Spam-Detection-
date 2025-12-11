@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Spam Checker | SpamDetect AI{% endblock %}
+
+{% block content %}
+
+<style>
+    .form-box {
+        max-width: 700px;
+        margin: auto;
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    textarea {
+        resize: none;
+    }
+
+    .btn-check {
+        background-color: #ffcc00;
+        color: #4b0000;
+        font-weight: bold;
+        padding: 10px 18px;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+    .btn-check:hover {
+        background-color: #e6b800;
+        color: black;
+    }
+</style>
+
+<div class="form-box">
+    <h2 class="text-center mb-4">🛡️ Check Message for Spam</h2>
+
+    <form action="{{ url_for('predict') }}" method="POST">
+        <div class="mb-3">
+            <label class="form-label fw-bold">Enter your message:</label>
+            <textarea name="message" class="form-control" rows="6" placeholder="Type or paste your message..."></textarea>
+        </div>
+
+        <div class="text-center mt-3">
+            <button type="submit" class="btn btn-check">Analyze Message</button>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

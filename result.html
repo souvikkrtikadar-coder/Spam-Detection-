@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+{% block title %}Result | Spam Detector{% endblock %}
+{% block content %}
+
+<style>
+    body {
+        background: #0d0d0d;
+        color: #fff;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .result-box {
+        max-width: 850px;
+        margin: 50px auto;
+        background: rgba(255,255,255,0.08);
+        padding: 35px;
+        border-radius: 14px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 30px rgba(0,0,0,0.6);
+    }
+
+    .message-preview {
+        background: rgba(255,255,255,0.12);
+        padding: 18px;
+        border-radius: 8px;
+        font-size: 15px;
+        margin-bottom: 25px;
+        white-space: pre-wrap;
+        border-left: 4px solid #00d4ff;
+    }
+
+    h2 {
+        text-align: center;
+        color: #00d4ff;
+        margin-bottom: 25px;
+        font-weight: 700;
+    }
+
+    .verdict-card {
+        text-align: center;
+        padding: 20px;
+        border-radius: 12px;
+        font-size: 22px;
+        font-weight: 700;
+        margin: 25px 0;
+        animation: glow 1.5s infinite alternate;
+    }
+
+    @keyframes glow {
+        from { box-shadow: 0 0 8px rgba(255,255,255,0.2); }
+        to   { box-shadow: 0 0 15px rgba(255,255,255,0.45); }
+    }
+
+    .spam { background: rgba(255,20,20,0.35); border: 2px solid #ff2e2e; color: #ff6b6b; }
+    .not-spam { background: rgba(30,200,70,0.25); border: 2px solid #22cc55; color: #7dff9d; }
+
+    .prediction-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 15px;
+        background: rgba(255,255,255,0.12);
+        border-radius: 8px;
+        margin-bottom: 8px;
+    }
+
+    .badge {
+        padding: 5px 12px;
+        border-radius: 5px;
+        font-weight: 600;
+    }
+
+    .bg-danger { background: #ff4c4c; }
+    .bg-success { background: #28a745; }
+
+    .progress {
+        height: 25px;
+        border-radius: 12px;
+        background: rgba(255,255,255,0.2);
+        overflow: hidden;
+        margin-bottom: 10px;
+    }
+
+    .progress-bar {
+        line-height: 25px;
+        font-weight: bold;
+        transition: width 0.5s ease;
+        color: #fff;
+    }
+
+    .btn {
+        background: linear-gradient(90deg, #00d4ff, #007bff);
+        color: white;
+        padding: 10px 22px;
+        border-radius: 6px;
+        text-decoration: none;
+        transition: 0.3s;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .btn:hover {
+        transform: scale(1.05);
+    }
+
+</style>
+
+
+
+
+<div class="result-box">
+
+    <h2>📊 Spam Detection Result</h2>
+
+    <!-- Message Preview -->
+    <h4>Your Message:</h4>
+    <div class="message-preview">
+        {{ user_message }}
+    </div>
+
+    <!-- Beginner-Friendly Final Verdict -->
+    <div class="verdict-card {% if final_result == 'Spam' %}spam{% else %}not-spam{% endif %}">
+        {% if final_result == 'Spam' %}
+            🚨 This Message is Likely <strong>SPAM</strong>
+        {% else %}
+            ✅ This Message is <strong>Not Spam</strong>
+        {% endif %}
+    </div>
+
+    <!-- Model Predictions -->
+    <h4>Model Predictions:</h4>
+    {% for model, prediction in result.items() if model != "Overall Result (Majority Vote)" %}
+        <div class="prediction-item">
+            <span>{{ model }}</span>
+            <span class="badge {% if prediction == 'Spam' %}bg-danger{% else %}bg-success{% endif %}">
+                {{ prediction }}
+            </span>
+        </div>
+    {% endfor %}
+
+    <!-- Spam Score Bar -->
+    <h4 style="margin-top:25px;">Spam Score:</h4>
+
+    <div class="progress">
+        <div class="progress-bar {% if final_result == 'Spam' %}bg-danger{% else %}bg-success{% endif %}" 
+             style="width: {{ spam_percentage }}%;">
+            {{ spam_percentage }}%
+        </div>
+    </div>
+
+    <p style="text-align:center; color:#bbb;">
+        {{ spam_count }} out of {{ total_models }} models detected this message as <strong>{{ final_result }}</strong>.
+    </p>
+
+    <!-- Button -->
+    <div style="text-align:center; margin-top:20px;">
+        <a href="{{ url_for('form') }}" class="btn">🔄 Check Another Message</a>
+    </div>
+
+</div>
+
+{% endblock %}

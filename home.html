@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+{% block title %}Home | Spam Detection{% endblock %}
+{% block content %}
+
+<!-- 🌌 Hero Section -->
+<section class="text-white text-center d-flex align-items-center justify-content-center hero-section"
+  style="
+    background-image: url('https://i.pinimg.com/1200x/56/5a/45/565a458fe734cb6525a06235294d52aa.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 92vh;
+    position: relative;
+  ">
+  <!-- ✅ Made this container semi-transparent -->
+  <div class="p-5 rounded-4 shadow-lg" 
+       style="background-color: rgba(0, 0, 0, 0.55); backdrop-filter: blur(3px);">
+    <h1 class="fw-bold display-4 mb-3 text-warning">⚠ AI-Powered Spam Detection</h1>
+    <p class="lead mb-4 text-light">
+      Detect spam messages instantly with the power of 
+      <span class="text-info">Machine Learning</span> 
+      and <span class="text-success">Natural Language Processing (NLP)</span>.
+    </p>
+    <a href="{{ url_for('form') }}" class="btn btn-warning btn-lg fw-semibold shadow-sm">
+      <i class="bi bi-envelope-check"></i> Try Now
+    </a>
+  </div>
+</section>
+
+<!-- 🧠 About Spam Detection Section -->
+<section class="py-5" style="background-color: #000; color: #fff;">
+  <div class="container text-center">
+    <h2 class="fw-bold text-info mb-4">What is SpamDetect AI?</h2>
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <p class="lead" style="line-height: 1.8; color: #ccc;">
+          <strong>SpamDetect AI</strong> is a smart web-based solution that helps users identify 
+          and filter unwanted messages in real-time. Powered by 
+          <strong>Natural Language Processing</strong> 
+          and <strong>Machine Learning algorithms</strong>, it can detect phishing, fraudulent, or irrelevant 
+          content efficiently and securely.
+        </p>
+        <ul class="list-unstyled mt-3 text-start d-inline-block" style="color: #aaa;">
+          <li>✅ Real-time spam classification</li>
+          <li>✅ Secure message processing (no data stored)</li>
+          <li>✅ Fast, lightweight Flask backend</li>
+          <li>✅ Modern and user-friendly interface</li>
+        </ul>
+      </div>
+      <div class="col-md-6">
+        <img src="https://media.licdn.com/dms/image/v2/D4E10AQE3nVzcFZz2vQ/image-shrink_800/B4EZorj8DlHEAg-/0/1761667433122?e=2147483647&v=beta&t=5k-YvgEq2eRAAxOEuvxbokrIGPYr2iXuie0SWy_LwwE" 
+             alt="Spam Detection AI" class="img-fluid rounded-4 shadow-lg">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 💡 Why Choose Section -->
+<section class="py-5" style="background-color: #111;">
+  <div class="container text-center">
+    <h2 class="fw-bold text-warning mb-4">Why Choose SpamDetect AI?</h2>
+    <p class="text-light mb-5">Our system combines speed, accuracy, and data security for a seamless spam detection experience.</p>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card border-0 shadow-lg p-4 h-100" style="background-color: #1a1a1a;">
+          <i class="bi bi-shield-lock text-info" style="font-size: 2.5rem;"></i>
+          <h5 class="fw-bold mt-3 text-warning">Safe & Secure</h5>
+          <p class="text-light">All data is processed locally — ensuring complete privacy and security.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card border-0 shadow-lg p-4 h-100" style="background-color: #1a1a1a;">
+          <i class="bi bi-robot text-success" style="font-size: 2.5rem;"></i>
+          <h5 class="fw-bold mt-3 text-warning">AI-Powered</h5>
+          <p class="text-light">Uses advanced ML models to understand text context and detect spam accurately.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card border-0 shadow-lg p-4 h-100" style="background-color: #1a1a1a;">
+          <i class="bi bi-speedometer2 text-danger" style="font-size: 2.5rem;"></i>
+          <h5 class="fw-bold mt-3 text-warning">Lightning Fast</h5>
+          <p class="text-light">Optimized for performance — detect spam in milliseconds.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 📊 How It Works -->
+<section class="py-5" style="background-color: #000;">
+  <div class="container text-center">
+    <h2 class="fw-bold text-info mb-4"><i class="bi bi-gear-wide-connected"></i> How It Works</h2>
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <img src="https://i.pinimg.com/1200x/df/f5/9a/dff59a2d5aacae581e434fc819307518.jpg" 
+             alt="AI Process" class="img-fluid rounded-4 shadow-lg mb-4">
+      </div>
+      <div class="col-md-6 text-start">
+        <ol class="text-light" style="line-height: 1.8;">
+          <li><strong>Text Cleaning:</strong> Removes unnecessary characters and stopwords.</li>
+          <li><strong>Feature Extraction:</strong> Converts words into numeric data using TF-IDF.</li>
+          <li><strong>Model Prediction:</strong> ML algorithm predicts whether it’s spam or not.</li>
+          <li><strong>Instant Output:</strong> Results displayed in real-time for user convenience.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 🚀 CTA Section -->
+<section class="text-white text-center py-5" 
+         style="background: linear-gradient(135deg, #595757, #655f5f, #4a4444); border-top: 2px solid #ffcc00;">
+  <div class="container">
+    <h2 class="fw-bold text-warning mb-3">Ready to Try SpamDetect AI?</h2>
+    <p class="lead mb-4 text-light">Experience the power of artificial intelligence in detecting unwanted messages securely.</p>
+    <a href="{{ url_for('form') }}" class="btn btn-warning btn-lg fw-semibold shadow-lg">
+      <i class="bi bi-envelope-open"></i> Start Checking
+    </a>
+  </div>
+</section>
+
+<!-- 🌈 Extra Styling -->
+<style>
+  body {
+    background-color: #020202 !important;
+    color: #fff !important;
+  }
+  .hover-card:hover {
+    transform: translateY(-6px);
+    transition: 0.3s ease-in-out;
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.1);
+  }
+  h2 {
+    letter-spacing: 0.5px;
+  }
+  img {
+    transition: transform 0.3s ease-in-out;
+  }
+  img:hover {
+    transform: scale(1.03);
+  }
+</style>
+
+{% endblock %}
